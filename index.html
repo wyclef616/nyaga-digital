@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nyaga Digital creates modern, professional and affordable websites for businesses, schools and individuals worldwide.">
+<title>Nyaga Digital | Turning Ideas Into Digital Reality</title>
+
+<style>
+:root {
+  --bg: #050d20;
+  --panel: #0d1b35;
+  --blue: #087cff;
+  --cyan: #00d9ff;
+  --white: #ffffff;
+  --muted: #a8b8d2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  background: #08142c;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #15335b;
+}
+
+nav {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--cyan); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a:hover { color: var(--cyan); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(100deg,var(--blue),var(--cyan));
+  color: white;
+  padding: 12px 23px;
+  border-radius: 30px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.hero {
+  padding: 100px 0;
+  background:
+    radial-gradient(ellipse at 80% 30%, #103d79 0%, transparent 45%),
+    linear-gradient(130deg,#050d20,#0a1b3b);
+}
+
+.hero-content { max-width: 760px; }
+
+.tag {
+  color: var(--cyan);
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(40px,7vw,70px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.hero h1 span { color: var(--cyan); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 620px;
+  margin-bottom: 30px;
+}
+
+section { padding: 75px 0; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.section-title p { color: var(--muted); }
+
+.accent { color: var(--cyan); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #18365f;
+  border-radius: 15px;
+  padding: 27px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+}
+
+.card .icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.card h3 { margin-bottom: 10px; }
+
+.card p { color: var(--muted); font-size: 15px; }
+
+.about {
+  background: #09162e;
+}
+
+.about-content {
+  max-width: 780px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content p {
+  color: var(--muted);
+  margin: 18px 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.stat {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stat h3 { color: var(--cyan); font-size: 25px; }
+
+.portfolio-card {
+  min-height: 180px;
+  background: linear-gradient(135deg,#102e59,#071329);
+  border: 1px solid #1a477c;
+  border-radius: 15px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.portfolio-card p { color: var(--muted); }
+
+.pricing-note {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.contact {
+  background: #09162e;
+}
+
+.contact-form {
+  max-width: 650px;
+  margin: auto;
+  background: var(--panel);
+  padding: 28px;
+  border-radius: 15px;
+  border: 1px solid #18365f;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0 17px;
+  border: 1px solid #28456d;
+  background: #071329;
+  color: white;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+textarea { min-height: 120px; resize: vertical; }
+
+label { font-size: 14px; font-weight: bold; }
+
+.contact-form button { width: 100%; }
+
+footer {
+  padding: 35px 0;
+  text-align: center;
+  color: var(--muted);
+  background: #040a17;
+}
+
+footer span { color: var(--cyan); }
+
+@media(max-width:800px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: #08142c;
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .nav-links.show { display: flex; }
+
+  .menu-btn { display: block; }
+}
+
+@media(max-width:550px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 75px 0; }
+  .stats { grid-template-columns: 1fr; }
+  .section-title h2 { font-size: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">N<span>D</span> NYAGA DIGITAL</a>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home" onclick="toggleMenu()">Home</a>
+      <a href="#about" onclick="toggleMenu()">About</a>
+      <a href="#services" onclick="toggleMenu()">Services</a>
+      <a href="#portfolio" onclick="toggleMenu()">Portfolio</a>
+      <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+      <a href="#contact" class="btn" onclick="toggleMenu()">Get a Quote</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="tag">WEB DEVELOPMENT & DIGITAL SOLUTIONS</div>
+
+    <h1>
+      Turning Ideas Into
+      <span>Digital Reality.</span>
+    </h1>
+
+    <p>
+      We create modern, responsive and professional websites
+      for individuals, businesses, schools and organisations
+      looking to grow online.
+    </p>
+
+    <a href="#contact" class="btn">Start Your Project →</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">WHAT WE DO</div>
+      <h2>Our <span class="accent">Services</span></h2>
+      <p>Digital solutions designed to help you grow.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Business Websites</h3>
+        <p>Professional websites that introduce your business and attract customers.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🛒</div>
+        <h3>E-commerce Websites</h3>
+        <p>Online stores that allow customers to explore products and place orders.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>School Websites</h3>
+        <p>Modern websites for schools, academies and educational institutions.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">👨‍💻</div>
+        <h3>Portfolio Websites</h3>
+        <p>Personal websites that showcase your skills, experience and work.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Websites designed to work beautifully on phones, tablets and computers.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>Website Maintenance</h3>
+        <p>Website updates, improvements and ongoing technical support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-content">
+    <div class="tag">WHO WE ARE</div>
+    <h2>Welcome to <span class="accent">Nyaga Digital</span></h2>
+
+    <p>
+      Nyaga Digital is a web development brand focused on
+      helping individuals and businesses establish a strong
+      online presence through modern and affordable websites.
+    </p>
+
+    <p>
+      Our mission is to turn creative ideas into meaningful
+      digital experiences through technology, creativity
+      and innovation.
+    </p>
+
+    <h3 class="accent">Turning Ideas Into Digital Reality.</h3>
+
+    <div class="stats">
+      <div class="stat">
+        <h3>Creative</h3>
+        <p>Modern designs</p>
+      </div>
+      <div class="stat">
+        <h3>Responsive</h3>
+        <p>Mobile-friendly</p>
+      </div>
+      <div class="stat">
+        <h3>Global</h3>
+        <p>Worldwide ambitions</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">OUR WORK</div>
+      <h2>Our <span class="accent">Portfolio</span></h2>
+      <p>Explore the types of projects we aim to create.</p>
+    </div>
+
+    <div class="grid">
+      <div class="portfolio-card">
+        <div class="icon">🏢</div>
+        <h3>Corporate Websites</h3>
+        <p>Business website concept</p>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="icon">🎓</div>
+        <h3>Education Websites</h3>
+        <p>School website concept</p>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="icon">🛍️</div>
+        <h3>Online Stores</h3>
+        <p>E-commerce website concept</p>
+      </div>
+    </div>
+    <p style="text-align:center;color:#a8b8d2;margin-top:20px;font-size:13px">
+      These are project categories, not completed client projects.
+    </p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">OUR PRICING</div>
+      <h2>Affordable <span class="accent">Solutions</span></h2>
+      <p>Every project is priced according to its requirements.</p>
+    </div>
+
+    <p class="pricing-note">
+      Contact us for a personalised quotation.
+      Domain, hosting and additional services may cost extra.
+    </p>
+
+    <div style="text-align:center">
+      <a href="#contact" class="btn">Request a Price Estimate</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">LET'S WORK TOGETHER</div>
+      <h2>Start Your <span class="accent">Project</span></h2>
+      <p>Tell us what website you would like us to build.</p>
+    </div>
+
+    <form class="contact-form" id="quoteForm">
+      <label>Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label>Type of Website</label>
+      <select id="type" required>
+        <option value="">Select a service</option>
+        <option>Business Website</option>
+        <option>E-commerce Website</option>
+        <option>School Website</option>
+        <option>Portfolio Website</option>
+        <option>Other</option>
+      </select>
+
+      <label>Project Details</label>
+      <textarea id="details" placeholder="Describe the website you need..." required></textarea>
+
+      <button class="btn" type="submit">Prepare My Enquiry →</button>
+      <p id="formMessage" style="margin-top:15px;color:#00d9ff"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">NYAGA <span>DIGITAL</span></div>
+    <p>Turning Ideas Into Digital Reality.</p>
+    <p style="margin-top:15px">© 2026 Nyaga Digital. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.getElementById("quoteForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const type = document.getElementById("type").value;
+  const details = document.getElementById("details").value;
+
+  const message =
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\nWebsite: " + type +
+    "\nDetails: " + details;
+
+  document.getElementById("formMessage").textContent =
+    "Your enquiry is ready. Copy the details below and send them to Nyaga Digital.";
+
+  const output = document.createElement("textarea");
+  output.value = message;
+  output.style.cssText =
+    "width:100%;height:130px;margin-top:15px;background:#071329;color:white;padding:12px;border:1px solid #00d9ff;border-radius:8px";
+  output.readOnly = true;
+
+  const old = document.getElementById("enquiryOutput");
+  if(old) old.remove();
+
+  output.id = "enquiryOutput";
+  document.getElementById("quoteForm").appendChild(output);
+  output.focus();
+  output.select();
+});
+</script>
+
+</body>
+</html>
