@@ -531,11 +531,56 @@ document.getElementById("quoteForm").addEventListener("submit", function(e) {
   if(old) old.remove();
 
   output.id = "enquiryOutput";
-  document.getElementById("quoteForm").appendChild(output);
-  output.focus();
-  output.select();
+  document.getElementById("quoteForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = this.querySelector("button[type='submit']");
+  const message = document.getElementById("formMessage");
+
+  const originalText = button.textContent;
+
+  const templateParams = {
+    from_name: document.getElementById("name").value,
+    from_email: document.getElementById("email").value,
+    service: document.getElementById("type").value,
+    message: document.getElementById("details").value,
+    subject: "New Nyaga Digital Project Enquiry"
+  };
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+  message.textContent = "Sending your enquiry...";
+
+  try {
+    await emailjs.send(
+      "service_xcwptus",
+      "template_29h0gtt",
+      templateParams
+    );
+
+    message.textContent =
+      "Your enquiry has been sent successfully! We will contact you soon.";
+
+    this.reset();
+
+  } catch (error) {
+    console.error("EmailJS error:", error);
+
+    message.textContent =
+      "Sorry, your enquiry could not be sent. Please try again.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init({
+  publicKey: "kh75QRKYZUCPF8M2Q"
+});
 
+function toggleMenu() {
 </body>
 </html>
