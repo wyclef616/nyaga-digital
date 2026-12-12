@@ -499,50 +499,26 @@ footer span { color: var(--cyan); }
   </div>
 </footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
+emailjs.init({
+  publicKey: "kh75QRKYZUCPF8M2Q"
+});
+
 function toggleMenu() {
   document.getElementById("navLinks").classList.toggle("show");
 }
 
-document.getElementById("quoteForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const type = document.getElementById("type").value;
-  const details = document.getElementById("details").value;
-
-  const message =
-    "Name: " + name +
-    "\nEmail: " + email +
-    "\nWebsite: " + type +
-    "\nDetails: " + details;
-
-  document.getElementById("formMessage").textContent =
-    "Your enquiry is ready. Copy the details below and send them to Nyaga Digital.";
-
-  const output = document.createElement("textarea");
-  output.value = message;
-  output.style.cssText =
-    "width:100%;height:130px;margin-top:15px;background:#071329;color:white;padding:12px;border:1px solid #00d9ff;border-radius:8px";
-  output.readOnly = true;
-
-  const old = document.getElementById("enquiryOutput");
-  if(old) old.remove();
-
-  output.id = "enquiryOutput";
-  document.getElementById("quoteForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const button = this.querySelector("button[type='submit']");
-  const message = 
 document.getElementById("quoteForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const button = this.querySelector("button[type='submit']");
   const message = document.getElementById("formMessage");
 
-  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "Sending...";
+  message.textContent = "Sending your enquiry...";
 
   const templateParams = {
     from_name: document.getElementById("name").value,
@@ -552,10 +528,6 @@ document.getElementById("quoteForm").addEventListener("submit", async function(e
     subject: "New Nyaga Digital Project Enquiry"
   };
 
-  button.disabled = true;
-  button.textContent = "Sending...";
-  message.textContent = "Sending your enquiry...";
-
   try {
     await emailjs.send(
       "service_xcwptus",
@@ -563,24 +535,21 @@ document.getElementById("quoteForm").addEventListener("submit", async function(e
       templateParams
     );
 
-    message.textContent =
-      "Your enquiry has been sent successfully! We will contact you soon.";
-
+    message.textContent = "Your enquiry has been sent successfully!";
     this.reset();
 
   } catch (error) {
-    console.error("EmailJS error:", error);
-
-    message.textContent =
-      "Sorry, your enquiry could not be sent. Please try again.";
-
-  } finally {
-    button.disabled = false;
-    button.textContent = originalText;
+    console.error(error);
+    message.textContent = "Email could not be sent. Please try again.";
   }
-});
 
+  button.disabled = false;
+  button.textContent = "Prepare My Enquiry →";
+});
 </script>
+</body>
+</html>
+
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 emailjs.init({
